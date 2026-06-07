@@ -1,7 +1,7 @@
 # 图书馆座位管理系统
 
 基于 Java 17、Maven、Spring Boot、Spring Data JPA、MySQL、Thymeleaf 的 Web 端图书馆座位管理系统。
-
+#已将版本修改为Java 26,Thymeleaf改为Vue.js和Element UI
 ## 功能
 
 - 登录/退出
