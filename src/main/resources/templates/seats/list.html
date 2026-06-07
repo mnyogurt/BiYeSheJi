@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>座位管理</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="topbar">
+        <a class="brand dark" th:href="@{/}">Library Seats</a>
+        <div>
+            <a th:href="@{/seats}">座位管理</a>
+            <a th:href="@{/reservations}">预约记录</a>
+            <a th:if="${currentUser.admin}" th:href="@{/users}">用户管理</a>
+            <form class="nav-logout" th:action="@{/logout}" method="post">
+                <span th:text="${currentUser.realName}">用户</span>
+                <button type="submit">退出</button>
+            </form>
+        </div>
+</nav>
+
+<main class="container page">
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">SEATS</p>
+            <h1>座位管理</h1>
+        </div>
+        <a class="btn primary" th:if="${currentUser.admin}" th:href="@{/seats/new}">新增座位</a>
+    </div>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <form class="filter-card" th:action="@{/seats}" method="get">
+        <label>楼层
+            <input type="number" name="floor" min="1" placeholder="如 1" th:value="${floor}">
+        </label>
+        <label>区域
+            <input type="text" name="area" placeholder="如 自习区" th:value="${area}">
+        </label>
+        <label>状态
+            <select name="status">
+                <option value="">全部</option>
+                <option th:each="item : ${statuses}"
+                        th:value="${item}"
+                        th:selected="${status == item}"
+                        th:text="${item.label}">空闲</option>
+            </select>
+        </label>
+        <button class="btn dark" type="submit">筛选</button>
+        <a class="btn light" th:href="@{/seats}">重置</a>
+    </form>
+
+    <section class="seat-grid">
+        <article class="seat-card" th:each="seat : ${seats}">
+            <div class="seat-card-head">
+                <strong th:text="${seat.code}">1F-01</strong>
+                <span class="badge"
+                      th:classappend="${seat.status.name().toLowerCase()}"
+                      th:text="${seat.status.label}">空闲</span>
+            </div>
+            <p><span th:text="${seat.floor}">1</span> 楼 · <span th:text="${seat.area}">安静自习区</span></p>
+            <p class="remark" th:text="${seat.remark == null || seat.remark.isBlank() ? '暂无备注' : seat.remark}">暂无备注</p>
+            <div class="card-actions">
+                <a class="btn small primary"
+                   th:if="${seat.status.name() == 'AVAILABLE' && currentUser.student}"
+                   th:href="@{/reservations/new/{id}(id=${seat.id})}">预约</a>
+                <a class="btn small light" th:if="${currentUser.admin}" th:href="@{/seats/{id}/edit(id=${seat.id})}">编辑</a>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

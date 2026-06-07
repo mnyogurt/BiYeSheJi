@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 图书馆座位管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="login-body">
+<main class="login-shell">
+    <section class="login-panel intro-panel">
+        <p class="eyebrow">LIBRARY SEATS</p>
+        <h1>让每一个座位，都有清楚的状态。</h1>
+        <p>管理员维护座位资源，学生预约、签到、退座。系统启动后会自动生成默认账号和初始座位。</p>
+        <div class="demo-account">
+            <strong>默认账号</strong>
+            <span>管理员：admin / admin123</span>
+            <span>学生：student / 123456</span>
+        </div>
+    </section>
+
+    <section class="login-panel form-panel">
+        <h2>登录系统</h2>
+        <div th:if="${success}" class="alert success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert error" th:text="${error}"></div>
+        <form th:action="@{/login}" method="post" class="form-card compact">
+            <label>账号
+                <input type="text" name="username" required autofocus th:value="${username}" placeholder="请输入账号">
+            </label>
+            <label>密码
+                <input type="password" name="password" required placeholder="请输入密码">
+            </label>
+            <button class="btn primary wide" type="submit">进入系统</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

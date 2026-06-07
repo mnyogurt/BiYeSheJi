@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>座位表单</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="topbar">
+        <a class="brand dark" th:href="@{/}">Library Seats</a>
+        <div>
+            <a th:href="@{/seats}">座位管理</a>
+            <a th:href="@{/reservations}">预约记录</a>
+            <a th:if="${currentUser.admin}" th:href="@{/users}">用户管理</a>
+            <form class="nav-logout" th:action="@{/logout}" method="post">
+                <span th:text="${currentUser.realName}">用户</span>
+                <button type="submit">退出</button>
+            </form>
+        </div>
+</nav>
+
+<main class="container page narrow">
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">SEAT FORM</p>
+            <h1 th:text="${seat.id == null ? '新增座位' : '编辑座位'}">新增座位</h1>
+        </div>
+    </div>
+
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <form class="form-card" th:action="@{/seats}" th:object="${seat}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <label>座位编号
+            <input type="text" th:field="*{code}" placeholder="如 1F-01">
+            <small th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></small>
+        </label>
+        <label>楼层
+            <input type="number" th:field="*{floor}" min="1">
+            <small th:if="${#fields.hasErrors('floor')}" th:errors="*{floor}"></small>
+        </label>
+        <label>区域
+            <input type="text" th:field="*{area}" placeholder="如 安静自习区">
+            <small th:if="${#fields.hasErrors('area')}" th:errors="*{area}"></small>
+        </label>
+        <label>状态
+            <select th:field="*{status}">
+                <option th:each="item : ${statuses}" th:value="${item}" th:text="${item.label}">空闲</option>
+            </select>
+            <small th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></small>
+        </label>
+        <label>备注
+            <textarea th:field="*{remark}" rows="4" placeholder="可选"></textarea>
+        </label>
+        <div class="actions">
+            <button class="btn primary" type="submit">保存</button>
+            <a class="btn light" th:href="@{/seats}">返回</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

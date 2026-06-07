@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预约座位</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="topbar">
+        <a class="brand dark" th:href="@{/}">Library Seats</a>
+        <div>
+            <a th:href="@{/seats}">座位管理</a>
+            <a th:href="@{/reservations}">预约记录</a>
+            <a th:if="${currentUser.admin}" th:href="@{/users}">用户管理</a>
+            <form class="nav-logout" th:action="@{/logout}" method="post">
+                <span th:text="${currentUser.realName}">用户</span>
+                <button type="submit">退出</button>
+            </form>
+        </div>
+</nav>
+
+<main class="container page narrow">
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">RESERVE</p>
+            <h1>预约座位 <span th:text="${seat.code}">1F-01</span></h1>
+        </div>
+    </div>
+
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <form class="form-card" th:action="@{/reservations}" method="post">
+        <input type="hidden" name="seatId" th:value="${seat.id}">
+        <div class="readonly-card">
+            <span>预约学生</span>
+            <strong th:text="${currentUser.realName + ' / ' + currentUser.studentNo}">学生用户 / 20240001</strong>
+        </div>
+        <label>开始时间
+            <input type="datetime-local" name="startTime" required th:value="${#temporals.format(startTime, 'yyyy-MM-dd''T''HH:mm')}">
+        </label>
+        <label>结束时间
+            <input type="datetime-local" name="endTime" required th:value="${#temporals.format(endTime, 'yyyy-MM-dd''T''HH:mm')}">
+        </label>
+        <div class="actions">
+            <button class="btn primary" type="submit">提交预约</button>
+            <a class="btn light" th:href="@{/seats}">返回</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

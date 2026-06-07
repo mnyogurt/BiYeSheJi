@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预约记录</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="topbar">
+        <a class="brand dark" th:href="@{/}">Library Seats</a>
+        <div>
+            <a th:href="@{/seats}">座位管理</a>
+            <a th:href="@{/reservations}">预约记录</a>
+            <a th:if="${currentUser.admin}" th:href="@{/users}">用户管理</a>
+            <form class="nav-logout" th:action="@{/logout}" method="post">
+                <span th:text="${currentUser.realName}">用户</span>
+                <button type="submit">退出</button>
+            </form>
+        </div>
+</nav>
+
+<main class="container page">
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">RESERVATIONS</p>
+            <h1>预约记录</h1>
+        </div>
+    </div>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <form class="filter-card" th:if="${currentUser.admin}" th:action="@{/reservations}" method="get">
+        <label>学号查询
+            <input type="text" name="studentNo" placeholder="输入学生学号" th:value="${studentNo}">
+        </label>
+        <button class="btn dark" type="submit">查询</button>
+        <a class="btn light" th:href="@{/reservations}">全部记录</a>
+    </form>
+
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>座位</th>
+                <th>学生</th>
+                <th>学号</th>
+                <th>预约时间</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${reservations}">
+                <td th:text="${item.seat.code}">1F-01</td>
+                <td th:text="${item.studentName}">张三</td>
+                <td th:text="${item.studentNo}">20240001</td>
+                <td>
+                    <span th:text="${#temporals.format(item.startTime, 'yyyy-MM-dd HH:mm')}">开始</span>
+                    <span> 至 </span>
+                    <span th:text="${#temporals.format(item.endTime, 'yyyy-MM-dd HH:mm')}">结束</span>
+                </td>
+                <td>
+                    <span class="badge"
+                          th:classappend="${item.status.name().toLowerCase()}"
+                          th:text="${item.status.label}">已预约</span>
+                </td>
+                <td class="row-actions">
+                    <form th:if="${item.status.name() == 'RESERVED'}"
+                          th:action="@{/reservations/{id}/check-in(id=${item.id})}" method="post">
+                        <button class="btn tiny primary" type="submit">签到</button>
+                    </form>
+                    <form th:if="${item.status.name() == 'RESERVED'}"
+                          th:action="@{/reservations/{id}/cancel(id=${item.id})}" method="post">
+                        <button class="btn tiny light" type="submit">取消</button>
+                    </form>
+                    <form th:if="${item.status.name() == 'CHECKED_IN'}"
+                          th:action="@{/reservations/{id}/finish(id=${item.id})}" method="post">
+                        <button class="btn tiny dark" type="submit">退座</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(reservations)}">
+                <td colspan="6" class="empty">暂无预约记录</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

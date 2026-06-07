@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书馆座位管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="hero">
+    <nav class="nav">
+        <a class="brand" th:href="@{/}">Library Seats</a>
+        <div>
+            <a th:href="@{/seats}">座位管理</a>
+            <a th:href="@{/reservations}">预约记录</a>
+            <a th:if="${currentUser.admin}" th:href="@{/users}">用户管理</a>
+            <form class="nav-logout" th:action="@{/logout}" method="post">
+                <span th:text="${currentUser.realName}">用户</span>
+                <button type="submit">退出</button>
+            </form>
+        </div>
+    </nav>
+    <section class="hero-content">
+        <p class="eyebrow">WEB LIBRARY SEAT SYSTEM</p>
+        <h1>图书馆座位管理系统</h1>
+        <p>集中管理座位状态、学生预约、签到与退座，让阅览室运营更清楚、更轻盈。</p>
+        <div class="actions">
+            <a class="btn primary" th:href="@{/seats}">查看座位</a>
+            <a class="btn ghost" th:href="@{/reservations}">管理预约</a>
+        </div>
+    </section>
+</header>
+
+<main class="container">
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>总座位</span>
+            <strong th:text="${total}">0</strong>
+        </article>
+        <article class="stat-card good">
+            <span>空闲</span>
+            <strong th:text="${available}">0</strong>
+        </article>
+        <article class="stat-card warn">
+            <span>已预约</span>
+            <strong th:text="${reserved}">0</strong>
+        </article>
+        <article class="stat-card hot">
+            <span>使用中</span>
+            <strong th:text="${occupied}">0</strong>
+        </article>
+        <article class="stat-card muted">
+            <span>维护中</span>
+            <strong th:text="${maintenance}">0</strong>
+        </article>
+    </section>
+</main>
+</body>
+</html>

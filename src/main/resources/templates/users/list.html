@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户管理</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="topbar">
+    <a class="brand dark" th:href="@{/}">Library Seats</a>
+    <div>
+        <a th:href="@{/seats}">座位管理</a>
+        <a th:href="@{/reservations}">预约记录</a>
+        <a th:if="${currentUser.admin}" th:href="@{/users}">用户管理</a>
+        <form class="nav-logout" th:action="@{/logout}" method="post">
+            <span th:text="${currentUser.realName}">用户</span>
+            <button type="submit">退出</button>
+        </form>
+    </div>
+</nav>
+
+<main class="container page">
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">USERS</p>
+            <h1>用户管理</h1>
+        </div>
+    </div>
+
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+    <form class="filter-card" th:action="@{/users}" method="post">
+        <label>账号
+            <input type="text" name="username" required placeholder="如 zhangsan">
+        </label>
+        <label>姓名
+            <input type="text" name="realName" required placeholder="如 张三">
+        </label>
+        <label>密码
+            <input type="text" name="password" required placeholder="初始密码">
+        </label>
+        <label>学号
+            <input type="text" name="studentNo" placeholder="学生账号填写">
+        </label>
+        <label>角色
+            <select name="role">
+                <option th:each="role : ${roles}" th:value="${role}" th:text="${role.label}">学生</option>
+            </select>
+        </label>
+        <button class="btn dark" type="submit">新增用户</button>
+    </form>
+
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>账号</th>
+                <th>姓名</th>
+                <th>学号</th>
+                <th>角色</th>
+                <th>状态</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.username}">admin</td>
+                <td th:text="${user.realName}">系统管理员</td>
+                <td th:text="${user.studentNo == null ? '-' : user.studentNo}">-</td>
+                <td>
+                    <span class="badge" th:text="${user.role.label}">管理员</span>
+                </td>
+                <td th:text="${user.enabled ? '启用' : '停用'}">启用</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
